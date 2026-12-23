@@ -12,14 +12,26 @@
 <body>
 
   <!-- ================= HEADER & NAVIGATION ================= -->
-  <!-- Semantic <header> holds the top branding and navigation bar -->
   <header class="site-header">
     <nav class="navbar container" aria-label="Main navigation">
       <!-- Text Logo -->
       <a href="#home" class="logo">Michael<span>Asare</span></a>
 
-      <!-- Navigation Links using anchor IDs for smooth scrolling -->
-      <ul class="nav-links">
+      <!-- Week 2: Mobile Hamburger Button -->
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <!-- Navigation Links (id added so JS can close it on mobile) -->
+      <ul class="nav-links" id="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -35,7 +47,6 @@
     <section id="home" class="hero-section">
       <div class="container hero-content">
 
-        <!-- Left Column: Introduction Text & Buttons -->
         <div class="hero-text">
           <p class="hero-greeting">WELCOME TO MY PORTFOLIO</p>
           <h1>Hi, I’m Michael Asare.</h1>
@@ -44,13 +55,11 @@
             I build modern digital solutions through mobile applications, web development and backend engineering. I enjoy turning ideas into practical software applications that solve real-world problems.
           </p>
 
-          <!-- Call-to-Action Buttons -->
           <div class="hero-buttons">
             <a href="#projects" class="btn btn-primary">View My Projects</a>
             <a href="#contact" class="btn btn-outline">Contact Me</a>
           </div>
 
-          <!-- Social Profile Links -->
           <div class="hero-socials">
             <a href="https://github.com/asaremichael3030" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
             <span aria-hidden="true">•</span>
@@ -58,7 +67,6 @@
           </div>
         </div>
 
-        <!-- Right Column: Profile Image Placeholder -->
         <div class="hero-image-wrapper">
           <img
             src="profile.jpeg"
@@ -103,7 +111,6 @@
           <p class="section-subtitle">Technologies and tools I use to build modern applications.</p>
         </header>
 
-        <!-- Flexbox container for skill category cards -->
         <div class="skills-grid">
 
           <article class="skill-card">
@@ -165,110 +172,15 @@
           </p>
         </header>
 
-        <!-- Flexbox container for project cards -->
-        <div class="projects-grid">
-
-          <!-- PROJECT 1 -->
-          <article class="project-card">
-            <!-- CSS-styled visual placeholder banner (replace with <img> anytime) -->
-            <div class="project-visual visual-jobconnect" role="img" aria-label="JobConnect recruitment platform preview">
-              <span><img src="job connect.png"></img></span>
-            </div>
-
-            <div class="project-body">
-              <h3>JobConnect</h3>
-              <p class="project-description">
-                A job recruitment platform connecting job seekers with employers through job listings, applications, dashboards, CV uploads and application tracking.
-              </p>
-
-              <ul class="tech-tags">
-                <li>Flutter</li>
-                <li>Node.js</li>
-                <li>Express.js</li>
-                <li>PostgreSQL</li>
-                <li>TypeScript</li>
-              </ul>
-
-              <div class="project-actions">
-                <a
-                  href="https://jobconnect11.netlify.app/"
-                  class="btn btn-primary btn-small"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Project
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 2 -->
-          <article class="project-card">
-            <div class="project-visual visual-carehome" role="img" aria-label="Care Home Management System preview">
-              <span><img src="carehome.png"></img></span>
-            </div>
-
-            <div class="project-body">
-              <h3>Care Home Management System</h3>
-              <p class="project-description">
-                A digital care home management solution designed to support administrators, managers, care workers and family members with organised care management.
-              </p>
-
-              <ul class="tech-tags">
-                <li>Flutter</li>
-                <li>Node.js</li>
-                <li>Express.js</li>
-                <li>PostgreSQL</li>
-                <li>JavaScript</li>
-              </ul>
-
-              <div class="project-actions">
-                <a
-                  href="https://carehomesystem.netlify.app/"
-                  class="btn btn-primary btn-small"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Project
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 3 -->
-          <article class="project-card">
-            <div class="project-visual visual-ecowatch" role="img" aria-label="Galamsey EcoWatch Ghana environmental reporting platform preview">
-              <span><img src="ecowatch.png"></img></span>
-            </div>
-
-            <div class="project-body">
-              <h3>Galamsey EcoWatch Ghana</h3>
-              <p class="project-description">
-                A digital environmental reporting platform designed to support reporting and awareness of illegal mining activities in Ghana.
-              </p>
-
-              <ul class="tech-tags">
-                <li>Flutter</li>
-                <li>Node.js</li>
-                <li>Express.js</li>
-                <li>PostgreSQL</li>
-                <li>JavaScript</li>
-              </ul>
-
-              <div class="project-actions">
-                <a
-                  href="https://ecowatch-ghana.netlify.app/"
-                  class="btn btn-primary btn-small"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Project
-                </a>
-              </div>
-            </div>
-          </article>
-
+        <!-- Week 2: Project Filter Buttons -->
+        <div class="filter-buttons" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active-filter" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="htmlcss">HTML/CSS</button>
+          <button type="button" class="filter-btn" data-filter="javascript">JavaScript</button>
         </div>
+
+        <!-- Week 2: Project cards rendered here by script.js -->
+        <div class="projects-grid" id="projects-container"></div>
       </div>
     </section>
 
@@ -285,14 +197,11 @@
 
         <div class="contact-grid">
 
-          <!-- Email Card (Replace placeholder with your real email when ready) -->
           <article class="contact-card">
             <h3>Email</h3>
-            <!-- Replace the href and text below with your actual email address -->
-            <a href="mailto:your.mikeasare3030@gmail.com">mikeasare3030@gmail.com</a>
+            <a href="mailto:mikeasare3030@gmail.com">mikeasare3030@gmail.com</a>
           </article>
 
-          <!-- LinkedIn Card -->
           <article class="contact-card">
             <h3>LinkedIn</h3>
             <a
@@ -304,7 +213,6 @@
             </a>
           </article>
 
-          <!-- GitHub Card -->
           <article class="contact-card">
             <h3>GitHub</h3>
             <a
@@ -341,5 +249,7 @@
     </div>
   </footer>
 
+  <!-- Week 2: Link to Vanilla JavaScript file -->
+  <script src="script.js" defer></script>
 </body>
 </html>

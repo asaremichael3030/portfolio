@@ -1,39 +1,28 @@
-# Michael Asare – Personal Developer Portfolio
+# Michael Asare – Personal Developer Portfolio (Week 2)
 
-A clean, modern, and fully responsive personal portfolio website built with **pure HTML5 and CSS3** (no JavaScript, frameworks, or backend technologies).
+A modern, responsive personal developer portfolio built for the **SkillMe Full Stack Engineering Internship**.
 
-## Portfolio Screenshots
+## Technologies Used
+- **HTML5** (semantic structure)
+- **CSS3** (mobile-first responsive design, Flexbox, CSS variables)
+- **Vanilla JavaScript** (DOM rendering, filters, mobile menu)
 
-### Home
-![Portfolio Home](images/portfolio-home.png)
-
-### About Me
-![Portfolio About](images/portfolio-about.png)
-
-### Technical Skills
-![Portfolio Skills](images/portfolio-skills.png)
-
-### Featured Projects
-![Portfolio Projects](images/portfolio-projects.png)
-
-### Contact
-![Portfolio Contact](images/portfolio-contact.png)
-
-## Features
-
-- Semantic HTML5 structure (`header`, `nav`, `main`, `section`, `article`, `footer`)
-- Modern navy, blue, and white colour palette using CSS variables
-- Responsive Flexbox layouts for mobile, tablet, and desktop
-- Smooth scrolling navigation with working section anchor links
-- Rounded project cards with subtle shadows and hover lift effects
-- Zero JavaScript dependencies
+## Week 2 Improvements
+1. **Mobile-First Responsive Design** – Base styles target small screens (375px+), progressively enhanced with `min-width` media queries for tablets and desktops.
+2. **Hamburger Navigation Menu** – Responsive mobile menu that opens/closes with a button and auto-closes when a navigation link is clicked.
+3. **Dynamic Project Rendering** – All project data lives in a JavaScript array (`projects`) and is rendered dynamically via `renderProjects()`.
+4. **Project Filters** – Filter buttons for **All**, **HTML/CSS**, and **JavaScript**, with an active button highlight.
+5. **No Horizontal Overflow** – Verified on a 375px mobile screen with `overflow-x: hidden` and flexible wrapping.
+6. **Console Clean** – Zero JavaScript errors in the browser console.
 
 ## Project Structure
-
 ```text
 portfolio/
 ├── index.html
 ├── style.css
+├── script.js
 ├── README.md
-└── images/
-    └── profile.jpg
+├── profile.jpeg
+├── job connect.png
+├── carehome.png
+└── ecowatch.png
