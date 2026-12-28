@@ -18,39 +18,25 @@
       <!-- Text Logo -->
       <a href="#home" class="logo">Michael<span>Asare</span></a>
 
-      <!-- Week 3: Dark Mode Toggle Button + Week 2 Hamburger Button -->
-      <div class="header-controls">
-        <button
-          class="theme-toggle"
-          id="theme-toggle"
-          type="button"
-          aria-label="Toggle dark mode"
-          title="Toggle dark mode"
-        >
-          🌙
-        </button>
+      <!-- Week 2: Mobile Hamburger Button -->
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
 
-        <!-- Week 2: Mobile Hamburger Button -->
-        <button
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="nav-links"
-        >
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-        </button>
-      </div>
-
-      <!-- Navigation Links -->
+      <!-- Navigation Links (id added so JS can close it on mobile) -->
       <ul class="nav-links" id="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#github-repos">GitHub</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -176,7 +162,7 @@
       </div>
     </section>
 
-    <!-- ================= FEATURED PROJECTS SECTION (Week 2) ================= -->
+    <!-- ================= FEATURED PROJECTS SECTION ================= -->
     <section id="projects" class="section projects-section">
       <div class="container">
         <header class="section-header">
@@ -196,28 +182,6 @@
 
         <!-- Week 2: Project cards rendered here by script.js -->
         <div class="projects-grid" id="projects-container"></div>
-      </div>
-    </section>
-
-    <!-- ================= WEEK 3: LIVE GITHUB REPOSITORIES SECTION ================= -->
-    <section id="github-repos" class="section github-section">
-      <div class="container">
-        <header class="section-header">
-          <h2>Live GitHub Repositories</h2>
-          <div class="underline" aria-hidden="true"></div>
-          <p class="section-subtitle">
-            Fetched live from the GitHub REST API for <strong>@asaremichael3030</strong>.
-          </p>
-        </header>
-
-        <!-- Loading message shown while fetch() is running -->
-        <p id="github-loading" class="status-message">Loading repositories...</p>
-
-        <!-- Friendly error message shown if fetch() fails -->
-        <p id="github-error" class="status-message error-message" hidden></p>
-
-        <!-- GitHub repo cards injected here by script.js -->
-        <div class="github-grid" id="github-container"></div>
       </div>
     </section>
 
@@ -286,7 +250,7 @@
     </div>
   </footer>
 
-  <!-- Week 2 & Week 3 JavaScript -->
+  <!-- Week 2: Link to Vanilla JavaScript file -->
   <script src="script.js" defer></script>
 </body>
 </html>
