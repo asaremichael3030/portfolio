@@ -1,19 +1,33 @@
-# Michael Asare – Personal Developer Portfolio (Week 2)
+# Michael Asare – Personal Developer Portfolio (Weeks 1–3)
 
 A modern, responsive personal developer portfolio built for the **SkillMe Full Stack Engineering Internship**.
 
 ## Technologies Used
 - **HTML5** (semantic structure)
-- **CSS3** (mobile-first responsive design, Flexbox, CSS variables)
-- **Vanilla JavaScript** (DOM rendering, filters, mobile menu)
+- **CSS3** (mobile-first responsive design, Flexbox, CSS variables, dark mode)
+- **Vanilla JavaScript** (DOM rendering, filters, mobile menu, GitHub REST API, `localStorage`)
+- **GitHub REST API** (live repository fetching)
 
-## Week 2 Improvements
-1. **Mobile-First Responsive Design** – Base styles target small screens (375px+), progressively enhanced with `min-width` media queries for tablets and desktops.
-2. **Hamburger Navigation Menu** – Responsive mobile menu that opens/closes with a button and auto-closes when a navigation link is clicked.
-3. **Dynamic Project Rendering** – All project data lives in a JavaScript array (`projects`) and is rendered dynamically via `renderProjects()`.
-4. **Project Filters** – Filter buttons for **All**, **HTML/CSS**, and **JavaScript**, with an active button highlight.
-5. **No Horizontal Overflow** – Verified on a 375px mobile screen with `overflow-x: hidden` and flexible wrapping.
-6. **Console Clean** – Zero JavaScript errors in the browser console.
+## Features by Week
+
+### Week 1
+- Semantic HTML5 structure and clean navy/blue/white design
+- CSS variables in `:root`, Flexbox layouts, smooth scrolling
+- About Me, Technical Skills, Featured Projects, Contact, Footer
+
+### Week 2
+- Mobile-first responsive CSS with media queries (no horizontal overflow at 375px)
+- Hamburger navigation menu that opens/closes and auto-closes on link click
+- Project data moved into a JavaScript array and rendered via `renderProjects()`
+- Project filter buttons: **All**, **HTML/CSS**, **JavaScript** with active highlight
+
+### Week 3
+- **Live GitHub Repositories** section fetching real public repos from `@asaremichael3030` using `fetch()`
+- Displays repo **name**, **description**, **main language**, **star count**, and **GitHub link**
+- **Loading state** (`"Loading repositories..."`) while data is fetched
+- **Error handling** using `try / catch` with a friendly error message
+- **Dark mode toggle** using CSS variables and `html[data-theme="dark"]`
+- **`localStorage` persistence** — remembers `dark` or `light` across page refreshes
 
 ## Project Structure
 ```text
