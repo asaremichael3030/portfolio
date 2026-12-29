@@ -3,14 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio of Michael Asare - Full-Stack, Mobile and Web Application Developer based in Accra, Ghana." />
+  <meta name="description" content="Portfolio of Michael Asare - Full-Stack, Mobile and Web Application Developer based in Accra, Ghana. Explore projects, skills and live GitHub repositories." />
+  <meta name="theme-color" content="#102a43" />
   <title>Michael Asare | Full-Stack Developer Portfolio</title>
+
+  <!-- Week 4 SEO: Open Graph tags -->
+  <meta property="og:title" content="Michael Asare | Full-Stack Developer Portfolio" />
+  <meta property="og:description" content="Full-Stack, Mobile and Web Application Developer based in Accra, Ghana." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://asaremichael3030.github.io/portfolio/" />
+
+  <link rel="canonical" href="https://asaremichael3030.github.io/portfolio/" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>" />
 
   <!-- Link to external CSS file -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <!-- Week 4 Accessibility: Skip link for keyboard users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- ================= HEADER & NAVIGATION ================= -->
   <header class="site-header">
@@ -56,15 +68,16 @@
     </nav>
   </header>
 
-  <main>
+  <!-- Week 4 Accessibility: main landmark with id for skip link -->
+  <main id="main-content">
 
     <!-- ================= HERO SECTION ================= -->
-    <section id="home" class="hero-section">
+    <section id="home" class="hero-section" aria-labelledby="hero-heading">
       <div class="container hero-content">
 
         <div class="hero-text">
           <p class="hero-greeting">WELCOME TO MY PORTFOLIO</p>
-          <h1>Hi, I’m Michael Asare.</h1>
+          <h1 id="hero-heading">Hi, I’m Michael Asare.</h1>
           <h2 class="hero-title">Full-Stack Developer | Mobile &amp; Web Application Developer</h2>
           <p class="hero-description">
             I build modern digital solutions through mobile applications, web development and backend engineering. I enjoy turning ideas into practical software applications that solve real-world problems.
@@ -96,10 +109,10 @@
     </section>
 
     <!-- ================= ABOUT ME SECTION ================= -->
-    <section id="about" class="section about-section">
+    <section id="about" class="section about-section" aria-labelledby="about-heading">
       <div class="container">
         <header class="section-header">
-          <h2>About Me</h2>
+          <h2 id="about-heading">About Me</h2>
           <div class="underline" aria-hidden="true"></div>
         </header>
 
@@ -118,10 +131,10 @@
     </section>
 
     <!-- ================= TECHNICAL SKILLS SECTION ================= -->
-    <section id="skills" class="section skills-section">
+    <section id="skills" class="section skills-section" aria-labelledby="skills-heading">
       <div class="container">
         <header class="section-header">
-          <h2>Technical Skills</h2>
+          <h2 id="skills-heading">Technical Skills</h2>
           <div class="underline" aria-hidden="true"></div>
           <p class="section-subtitle">Technologies and tools I use to build modern applications.</p>
         </header>
@@ -177,10 +190,10 @@
     </section>
 
     <!-- ================= FEATURED PROJECTS SECTION (Week 2) ================= -->
-    <section id="projects" class="section projects-section">
+    <section id="projects" class="section projects-section" aria-labelledby="projects-heading">
       <div class="container">
         <header class="section-header">
-          <h2>Featured Projects</h2>
+          <h2 id="projects-heading">Featured Projects</h2>
           <div class="underline" aria-hidden="true"></div>
           <p class="section-subtitle">
             Showcase of projects demonstrating my skills in mobile development, frontend, and backend engineering.
@@ -200,10 +213,10 @@
     </section>
 
     <!-- ================= WEEK 3: LIVE GITHUB REPOSITORIES SECTION ================= -->
-    <section id="github-repos" class="section github-section">
+    <section id="github-repos" class="section github-section" aria-labelledby="github-heading">
       <div class="container">
         <header class="section-header">
-          <h2>Live GitHub Repositories</h2>
+          <h2 id="github-heading">Live GitHub Repositories</h2>
           <div class="underline" aria-hidden="true"></div>
           <p class="section-subtitle">
             Fetched live from the GitHub REST API for <strong>@asaremichael3030</strong>.
@@ -211,55 +224,112 @@
         </header>
 
         <!-- Loading message shown while fetch() is running -->
-        <p id="github-loading" class="status-message">Loading repositories...</p>
+        <p id="github-loading" class="status-message" aria-live="polite">Loading repositories...</p>
 
         <!-- Friendly error message shown if fetch() fails -->
-        <p id="github-error" class="status-message error-message" hidden></p>
+        <p id="github-error" class="status-message error-message" role="alert" hidden></p>
 
         <!-- GitHub repo cards injected here by script.js -->
         <div class="github-grid" id="github-container"></div>
       </div>
     </section>
 
-    <!-- ================= CONTACT SECTION ================= -->
-    <section id="contact" class="section contact-section">
+    <!-- ================= WEEK 4: CONTACT SECTION WITH ACCESSIBLE FORM ================= -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
       <div class="container">
         <header class="section-header">
-          <h2>Get In Touch</h2>
+          <h2 id="contact-heading">Get In Touch</h2>
           <div class="underline" aria-hidden="true"></div>
           <p class="section-subtitle">
-            I’m open to internships, collaborations, and exciting software projects. Feel free to reach out via email or connect on LinkedIn and GitHub.
+            I’m open to internships, collaborations, and exciting software projects. Send a message using the form below or connect via email, LinkedIn and GitHub.
           </p>
         </header>
 
-        <div class="contact-grid">
+        <div class="contact-layout">
 
-          <article class="contact-card">
-            <h3>Email</h3>
-            <a href="mailto:mikeasare3030@gmail.com">mikeasare3030@gmail.com</a>
-          </article>
+          <!-- Left column: contact details -->
+          <div class="contact-grid">
+            <article class="contact-card">
+              <h3>Email</h3>
+              <a href="mailto:mikeasare3030@gmail.com">mikeasare3030@gmail.com</a>
+            </article>
 
-          <article class="contact-card">
-            <h3>LinkedIn</h3>
-            <a
-              href="https://www.linkedin.com/in/michael-asare-b52931363/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Connect on LinkedIn
-            </a>
-          </article>
+            <article class="contact-card">
+              <h3>LinkedIn</h3>
+              <a
+                href="https://www.linkedin.com/in/michael-asare-b52931363/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Connect on LinkedIn
+              </a>
+            </article>
 
-          <article class="contact-card">
-            <h3>GitHub</h3>
-            <a
-              href="https://github.com/asaremichael3030"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              github.com/asaremichael3030
-            </a>
-          </article>
+            <article class="contact-card">
+              <h3>GitHub</h3>
+              <a
+                href="https://github.com/asaremichael3030"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                github.com/asaremichael3030
+              </a>
+            </article>
+          </div>
+
+          <!-- Right column: validated contact form -->
+          <form id="contact-form" class="contact-form" novalidate>
+            <h3 class="form-heading">Send a Message</h3>
+
+            <!-- Name field -->
+            <div class="form-group">
+              <label for="name">Full Name <span class="required" aria-hidden="true">*</span></label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                placeholder="Your full name"
+                aria-required="true"
+                aria-describedby="name-error"
+              />
+              <span id="name-error" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Email field -->
+            <div class="form-group">
+              <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                aria-required="true"
+                aria-describedby="email-error"
+              />
+              <span id="email-error" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Message field -->
+            <div class="form-group">
+              <label for="message">Message <span class="required" aria-hidden="true">*</span></label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Write at least 20 characters..."
+                aria-required="true"
+                aria-describedby="message-error"
+              ></textarea>
+              <span id="message-error" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+
+            <!-- Form-level feedback (success or summary error) -->
+            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </form>
 
         </div>
       </div>
@@ -286,7 +356,7 @@
     </div>
   </footer>
 
-  <!-- Week 2 & Week 3 JavaScript -->
+  <!-- Week 2, Week 3 & Week 4 JavaScript -->
   <script src="script.js" defer></script>
 </body>
 </html>

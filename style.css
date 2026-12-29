@@ -11,7 +11,7 @@
   --color-border: #e2e8f0;
   --color-tag-bg: #f1f5f9;
 
-  /* Theme-aware surfaces (used for dark mode compatibility) */
+  /* Theme-aware surfaces */
   --color-page-bg: #ffffff;
   --color-card-bg: #ffffff;
   --color-header-bg: rgba(255, 255, 255, 0.97);
@@ -24,6 +24,15 @@
   --color-footer-copyright: #94a3b8;
   --color-footer-link-hover: #93c5fd;
   --color-avatar-bg: #e2e8f0;
+
+  /* Week 4 form & status colours */
+  --color-input-bg: #ffffff;
+  --color-input-border: #cbd5e1;
+  --color-error: #b91c1c;
+  --color-error-bg: #fef2f2;
+  --color-success: #15803d;
+  --color-success-bg: #f0fdf4;
+  --color-focus-ring: #2563eb;
 
   --font-main: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
 
@@ -67,6 +76,15 @@ html[data-theme="dark"] {
   --color-footer-copyright: #94a3b8;
   --color-footer-link-hover: #93c5fd;
   --color-avatar-bg: #334155;
+
+  /* Week 4 form & status colours (dark) */
+  --color-input-bg: #0f172a;
+  --color-input-border: #475569;
+  --color-error: #f87171;
+  --color-error-bg: rgba(248, 113, 113, 0.12);
+  --color-success: #4ade80;
+  --color-success-bg: rgba(74, 222, 128, 0.12);
+  --color-focus-ring: #93c5fd;
 
   --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.35);
   --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
@@ -117,6 +135,32 @@ a:hover {
 
 ul {
   list-style: none;
+}
+
+/* Week 4 Accessibility: visible keyboard focus ring across the site */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Week 4 Accessibility: skip link hidden until focused with Tab */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background-color: var(--color-blue);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-weight: 600;
+  border-radius: 0 0 8px 0;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  left: 0;
 }
 
 .container {
@@ -685,18 +729,20 @@ ul {
 }
 
 .error-message {
-  color: #dc2626;
-}
-
-html[data-theme="dark"] .error-message {
-  color: #f87171;
+  color: var(--color-error);
 }
 
 /* =========================================================
-   10. CONTACT SECTION
+   10. WEEK 4: CONTACT SECTION & ACCESSIBLE FORM
    ========================================================= */
 .contact-section {
   background-color: var(--color-light-bg);
+}
+
+.contact-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .contact-grid {
@@ -733,10 +779,97 @@ html[data-theme="dark"] .error-message {
   word-break: break-word;
 }
 
-.contact-note {
-  font-size: 0.8rem;
-  color: var(--color-slate);
-  margin-top: 6px;
+/* Form container */
+.contact-form {
+  width: 100%;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.form-heading {
+  font-size: var(--fs-h3);
+  color: var(--color-navy);
+  margin-bottom: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--color-navy);
+}
+
+.required {
+  color: var(--color-error);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--color-navy);
+  background-color: var(--color-input-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+  border-color: var(--color-blue);
+}
+
+/* Invalid field state (toggled by JS) */
+.form-group input.input-error,
+.form-group textarea.input-error {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.field-error {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-error);
+  min-height: 1.2em;
+}
+
+.form-feedback {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: none;
+}
+
+.form-feedback.success {
+  display: block;
+  color: var(--color-success);
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success);
+}
+
+.form-feedback.error {
+  display: block;
+  color: var(--color-error);
+  background-color: var(--color-error-bg);
+  border: 1px solid var(--color-error);
 }
 
 /* =========================================================
@@ -844,6 +977,10 @@ html[data-theme="dark"] .error-message {
     flex: 1 1 260px;
     max-width: 340px;
   }
+
+  .contact-form {
+    padding: 30px;
+  }
 }
 
 /* Desktop navigation & wide layout (768px+) */
@@ -911,5 +1048,25 @@ html[data-theme="dark"] .error-message {
   .profile-image {
     width: 300px;
     height: 300px;
+  }
+
+  /* Side-by-side contact cards + form on desktop */
+  .contact-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .contact-grid {
+    flex: 1 1 38%;
+    flex-direction: column;
+  }
+
+  .contact-card {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .contact-form {
+    flex: 1 1 58%;
   }
 }

@@ -1,7 +1,8 @@
 /* =========================================================
-   Michael Asare Portfolio - Week 2 & Week 3 Vanilla JavaScript
+   Michael Asare Portfolio - Week 2, Week 3 & Week 4 JavaScript
    Week 2: Mobile menu, dynamic project cards, project filters
    Week 3: Live GitHub API repos, loading/error states, dark mode
+   Week 4: Accessible contact form validation
    ========================================================= */
 
 /* ---------------------------------------------------------
@@ -50,6 +51,16 @@ const themeToggle = document.getElementById("theme-toggle");
 const githubContainer = document.getElementById("github-container");
 const githubLoading = document.getElementById("github-loading");
 const githubError = document.getElementById("github-error");
+
+// Week 4 elements
+const contactForm = document.getElementById("contact-form");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const messageInput = document.getElementById("message");
+const nameError = document.getElementById("name-error");
+const emailError = document.getElementById("email-error");
+const messageError = document.getElementById("message-error");
+const formFeedback = document.getElementById("form-feedback");
 
 /* ---------------------------------------------------------
    3. WEEK 2: MOBILE HAMBURGER MENU
@@ -150,7 +161,6 @@ function applyTheme(theme) {
   }
 }
 
-// Apply saved theme on initial load (defaults to light if nothing saved)
 const savedTheme = localStorage.getItem("theme");
 if (savedTheme === "dark") {
   applyTheme("dark");
@@ -158,7 +168,6 @@ if (savedTheme === "dark") {
   applyTheme("light");
 }
 
-// Toggle theme on button click and save choice in localStorage
 themeToggle.addEventListener("click", function () {
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
   const newTheme = isDark ? "light" : "dark";
@@ -169,14 +178,11 @@ themeToggle.addEventListener("click", function () {
 
 /* ---------------------------------------------------------
    8. WEEK 3: FETCH LIVE GITHUB REPOSITORIES
-   Fetches public repos for @asaremichael3030 and renders at least 5.
-   Uses loading state and try/catch error handling.
    --------------------------------------------------------- */
 const GITHUB_USERNAME = "asaremichael3030";
 const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=10`;
 
 async function fetchGitHubRepos() {
-  // Show loading message and clear old cards/errors
   githubLoading.hidden = false;
   githubError.hidden = true;
   githubError.textContent = "";
@@ -185,28 +191,22 @@ async function fetchGitHubRepos() {
   try {
     const response = await fetch(GITHUB_API_URL);
 
-    // GitHub returns an error status if rate-limited or user not found
     if (!response.ok) {
       throw new Error(`GitHub API responded with status ${response.status}`);
     }
 
     const repos = await response.json();
-
-    // Hide loading once data arrives
     githubLoading.hidden = true;
 
-    // If user has no public repos
     if (!Array.isArray(repos) || repos.length === 0) {
       githubError.textContent = "No public repositories found on this GitHub account yet.";
       githubError.hidden = false;
       return;
     }
 
-    // Render up to 6 most recently updated repositories
     const reposToShow = repos.slice(0, 6);
     renderGitHubRepos(reposToShow);
   } catch (error) {
-    // Hide loading and show friendly error message
     githubLoading.hidden = true;
     githubError.textContent =
       "Sorry, unable to load GitHub repositories right now. Please check your internet connection and try again later.";
@@ -217,7 +217,6 @@ async function fetchGitHubRepos() {
 
 /* ---------------------------------------------------------
    9. WEEK 3: RENDER GITHUB REPO CARDS
-   Each card shows: name, description, language, stars, and link.
    --------------------------------------------------------- */
 function renderGitHubRepos(repos) {
   githubContainer.innerHTML = "";
@@ -254,8 +253,109 @@ function renderGitHubRepos(repos) {
 }
 
 /* ---------------------------------------------------------
-   10. INITIAL LOAD
-   Render Week 2 projects and fetch Week 3 GitHub repos.
+   10. WEEK 4: CONTACT FORM VALIDATION
+   Validates name, email format, and message length (>= 20 chars).
+   Uses event.preventDefault() to stop default submission.
+   --------------------------------------------------------- */
+function setFieldError(input, errorElement, message) {
+  if (message) {
+    input.classList.add("input-error");
+    input.setAttribute("aria-invalid", "true");
+    errorElement.textContent = message;
+  } else {
+    input.classList.remove("input-error");
+    input.removeAttribute("aria-invalid");
+    errorElement.textContent = "";
+  }
+}
+
+function validateForm() {
+  let isValid = true;
+
+  // 1. Name must not be empty
+  const nameValue = nameInput.value.trim();
+  if (nameValue === "") {
+    setFieldError(nameInput, nameError, "Please enter your full name.");
+    isValid = false;
+  } else {
+    setFieldError(nameInput, nameError, "");
+  }
+
+  // 2. Email must be in a valid format
+  const emailValue = emailInput.value.trim();
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (emailValue === "") {
+    setFieldError(emailInput, emailError, "Please enter your email address.");
+    isValid = false;
+  } else if (!emailPattern.test(emailValue)) {
+    setFieldError(emailInput, emailError, "Please enter a valid email address (e.g. name@example.com).");
+    isValid = false;
+  } else {
+    setFieldError(emailInput, emailError, "");
+  }
+
+  // 3. Message must contain at least 20 characters
+  const messageValue = messageInput.value.trim();
+  if (messageValue.length < 20) {
+    setFieldError(messageInput, messageError, "Your message must be at least 20 characters long.");
+    isValid = false;
+  } else {
+    setFieldError(messageInput, messageError, "");
+  }
+
+  return isValid;
+}
+
+contactForm.addEventListener("submit", function (event) {
+  // Prevent the browser from reloading the page
+  event.preventDefault();
+
+  // Clear previous form-level feedback
+  formFeedback.textContent = "";
+  formFeedback.className = "form-feedback";
+
+  const isValid = validateForm();
+
+  if (!isValid) {
+    formFeedback.textContent = "Please fix the errors above and try again.";
+    formFeedback.classList.add("error");
+    return;
+  }
+
+  // Valid submission (client-side confirmation only)
+  formFeedback.textContent =
+    "Thank you! Your message has been validated successfully. (Note: connect a form service or backend to deliver emails.)";
+  formFeedback.classList.add("success");
+
+  // Reset form and clear errors after successful submission
+  contactForm.reset();
+  setFieldError(nameInput, nameError, "");
+  setFieldError(emailInput, emailError, "");
+  setFieldError(messageInput, messageError, "");
+});
+
+// Optional: Clear field error as the user types (improves UX)
+nameInput.addEventListener("input", function () {
+  if (nameInput.value.trim() !== "") {
+    setFieldError(nameInput, nameError, "");
+  }
+});
+
+emailInput.addEventListener("input", function () {
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (emailPattern.test(emailInput.value.trim())) {
+    setFieldError(emailInput, emailError, "");
+  }
+});
+
+messageInput.addEventListener("input", function () {
+  if (messageInput.value.trim().length >= 20) {
+    setFieldError(messageInput, messageError, "");
+  }
+});
+
+/* ---------------------------------------------------------
+   11. INITIAL LOAD
    --------------------------------------------------------- */
 renderProjects("all");
 fetchGitHubRepos();
