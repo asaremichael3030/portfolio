@@ -752,12 +752,13 @@ textarea:focus-visible {
   gap: 18px;
 }
 
+/* Compact contact info cards (Week 4 adjustment) */
 .contact-card {
   flex: 1 1 100%;
   background-color: var(--color-card-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  padding: 22px;
+  padding: 14px 20px; /* Compact vertical padding (~25% shorter) */
   box-shadow: var(--shadow-soft);
   transition: var(--transition);
   text-align: center;
@@ -770,7 +771,7 @@ textarea:focus-visible {
 
 .contact-card h3 {
   font-size: 1.02rem;
-  margin-bottom: 8px;
+  margin-bottom: 4px; /* Tighter heading spacing */
   color: var(--color-navy);
 }
 
@@ -1059,11 +1060,13 @@ textarea:focus-visible {
   .contact-grid {
     flex: 1 1 38%;
     flex-direction: column;
+    gap: 12px; /* Reduced gap for compact stack */
   }
 
   .contact-card {
     max-width: 100%;
     text-align: left;
+    padding: 14px 20px; /* Consistent compact horizontal cards */
   }
 
   .contact-form {

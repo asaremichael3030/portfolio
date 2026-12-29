@@ -1,8 +1,5 @@
 /* =========================================================
    Michael Asare Portfolio - Week 2, Week 3 & Week 4 JavaScript
-   Week 2: Mobile menu, dynamic project cards, project filters
-   Week 3: Live GitHub API repos, loading/error states, dark mode
-   Week 4: Accessible contact form validation
    ========================================================= */
 
 /* ---------------------------------------------------------
@@ -254,8 +251,6 @@ function renderGitHubRepos(repos) {
 
 /* ---------------------------------------------------------
    10. WEEK 4: CONTACT FORM VALIDATION
-   Validates name, email format, and message length (>= 20 chars).
-   Uses event.preventDefault() to stop default submission.
    --------------------------------------------------------- */
 function setFieldError(input, errorElement, message) {
   if (message) {
@@ -307,7 +302,6 @@ function validateForm() {
 }
 
 contactForm.addEventListener("submit", function (event) {
-  // Prevent the browser from reloading the page
   event.preventDefault();
 
   // Clear previous form-level feedback
@@ -322,19 +316,18 @@ contactForm.addEventListener("submit", function (event) {
     return;
   }
 
-  // Valid submission (client-side confirmation only)
-  formFeedback.textContent =
-    "Thank you! Your message has been validated successfully. (Note: connect a form service or backend to deliver emails.)";
+  // Clean success confirmation message (backend notice removed)
+  formFeedback.textContent = "Thank you! Your message has been validated successfully.";
   formFeedback.classList.add("success");
 
-  // Reset form and clear errors after successful submission
+  // Reset form and clear errors
   contactForm.reset();
   setFieldError(nameInput, nameError, "");
   setFieldError(emailInput, emailError, "");
   setFieldError(messageInput, messageError, "");
 });
 
-// Optional: Clear field error as the user types (improves UX)
+// Clear field error as the user types (improves UX)
 nameInput.addEventListener("input", function () {
   if (nameInput.value.trim() !== "") {
     setFieldError(nameInput, nameError, "");
